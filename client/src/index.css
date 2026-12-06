@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+    --bg: #FAF9F6;
+    /* Warm stone paper */
+    --surface: #FFFFFF;
+    /* Crisp card surface */
+    --surface-subtle: #F3F2EE;
+    --border: #E5E5E0;
+    /* 1px structural hairline */
+    --ink: #111111;
+    /* Primary ink */
+    --muted: #787872;
+    --positive: #15803D;
+    /* Intentional green */
+    --negative: #B91C1C;
+    /* Intentional crimson */
+}
+
+[data-theme="dark"] {
+    --bg: #0A0A0A;
+    /* Carbon obsidian */
+    --surface: #121212;
+    --surface-subtle: #1A1A1A;
+    --border: #262626;
+    --ink: #EDEDED;
+    --muted: #71717A;
+    --positive: #4ADE80;
+    --negative: #F87171;
+}
+
+/* Tailwind v4 @theme block: turns CSS variables into native, squiggle-free utilities! */
+@theme inline {
+    --color-canvas: var(--bg);
+    --color-surface: var(--surface);
+    --color-subtle: var(--surface-subtle);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-positive: var(--positive);
+    --color-negative: var(--negative);
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Enforces pixel-aligned numbers across the entire app */
+.font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+}

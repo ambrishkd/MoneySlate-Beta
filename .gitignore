@@ -1,0 +1,28 @@
+# Dependencies (ignores node_modules in root, client/, and server/)
+node_modules/
+
+# Environment variables (ignores .env files anywhere in the project)
+.env
+.env.*
+!.env.example
+
+# Production builds (React / Vite / Next.js)
+build/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Testing & Cache
+coverage/
+.eslintcache
+.cache/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

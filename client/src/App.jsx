@@ -1,0 +1,132 @@
+import { useState, useEffect } from 'react';
+import { useMe, useLogout } from './hooks/useAuth.js';
+import { SlateView } from './components/SlateView.jsx';
+import { AnalyticsView } from './components/AnalyticsView.jsx';
+import { AuditDrawer } from './components/AuditDrawer.jsx';
+import { SetupModal } from './components/SetupModal.jsx';
+import { AuthCard } from './components/AuthCard.jsx';
+import { BrandLogo } from './components/BrandLogo.jsx';
+
+export default function App() {
+    const [activeView, setActiveView] = useState('slate');
+    const [isAuditOpen, setIsAuditOpen] = useState(false);
+    const [isSetupOpen, setIsSetupOpen] = useState(false);
+    const [theme, setTheme] = useState('light');
+
+    const { data, isLoading } = useMe();
+    const logout = useLogout();
+    const user = data?.user;
+
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+    }, [theme]);
+
+    // 1. Show a clean loading state while checking if the HTTP-Only cookie exists
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center text-xs font-mono text-muted">
+                Loading MoneySlate...
+            </div>
+        );
+    }
+
+    // 2. If not logged in, show the Minimalist Login / Register Card
+    if (!user) {
+        return <AuthCard />;
+    }
+
+    // 3. If logged in for the very first time, auto-open the Setup Modal
+    const showSetupModal = isSetupOpen || !user.isOnboarded;
+    const currencySymbol = user?.preferences?.currencySymbol || '₹';
+    const currencyCode = user?.preferences?.currencyCode || 'INR';
+
+    return (
+        <div className="max-w-4xl mx-auto px-6 pb-16">
+            <header className="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-line mb-7">
+                <div className="flex items-center gap-2.5 font-semibold text-sm tracking-tight">
+                    <BrandLogo />
+                    <span>MoneySlate</span>
+                </div>
+
+                <nav className="flex items-center gap-1 bg-subtle p-1 rounded-md border border-line">
+                    <button
+                        type="button"
+                        onClick={() => setActiveView('slate')}
+                        className={`px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'slate'
+                                ? 'bg-surface text-ink shadow-xs'
+                                : 'text-muted hover:text-ink'
+                            }`}
+                    >
+                        1. The Slate
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveView('analytics')}
+                        className={`px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'analytics'
+                                ? 'bg-surface text-ink shadow-xs'
+                                : 'text-muted hover:text-ink'
+                            }`}
+                    >
+                        2. Flow &amp; Rhythm
+                    </button>
+                </nav>
+
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => setIsAuditOpen(true)}
+                        className="px-2.5 py-1.5 text-xs font-medium border border-line rounded bg-surface hover:bg-subtle cursor-pointer"
+                    >
+                        ✦ Slate Audit
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setIsSetupOpen(true)}
+                        className="px-2.5 py-1.5 text-xs font-mono tabular-nums border border-line rounded bg-surface hover:bg-subtle cursor-pointer"
+                    >
+                        {currencySymbol} {currencyCode}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+                        }
+                        className="px-2.5 py-1.5 text-xs border border-line rounded bg-surface hover:bg-subtle cursor-pointer"
+                    >
+                        {theme === 'light' ? 'Dark Slate' : 'Light Slate'}
+                    </button>
+
+                    {/* Clean Log Out Button */}
+                    <button
+                        type="button"
+                        onClick={() => logout.mutate()}
+                        disabled={logout.isPending}
+                        className="px-2.5 py-1.5 text-xs text-muted hover:text-negative border border-line rounded bg-surface hover:bg-subtle cursor-pointer"
+                    >
+                        Log Out
+                    </button>
+                </div>
+            </header>
+
+            {activeView === 'slate' ? (
+                <SlateView user={user} />
+            ) : (
+                <AnalyticsView user={user} />
+            )}
+
+            <AuditDrawer
+                isOpen={isAuditOpen}
+                onClose={() => setIsAuditOpen(false)}
+                user={user}
+            />
+
+            <SetupModal
+                isOpen={Boolean(showSetupModal)}
+                onClose={() => setIsSetupOpen(false)}
+                user={user}
+            />
+        </div>
+    );
+}
