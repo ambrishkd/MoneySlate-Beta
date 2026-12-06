@@ -6,8 +6,8 @@ const PORT = process.env.PORT || 4000;
 async function startServer() {
     try {
         await connectDB();
-        app.listen(PORT, () => {
-            console.log(`✓ MoneySlate API running on http://localhost:${PORT}`);
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`✓ MoneySlate API running on ${PORT}`);
         });
     } catch (err) {
         console.error('Failed to start server:', err.message);
