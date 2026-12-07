@@ -6,6 +6,7 @@ export async function connectDB() {
         throw new Error('MONGODB_URI is missing in environment variables');
     }
 
-    await mongoose.connect(uri);
-    console.log('✓ MongoDB connected');
+    const dbName = process.env.MONGODB_DB_NAME || 'db-ms-beta'
+    await mongoose.connect(uri, { dbName });
+    console.log(`✓ MongoDB connected (db: ${mongoose.connection.name}`);
 }
