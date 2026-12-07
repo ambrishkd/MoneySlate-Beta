@@ -10,6 +10,9 @@ import txRoutes from './routes/tx.routes.js';
 
 const app = express();
 
+// Trust Render's reverse proxy so secure cookies & rate-limit IPs work accurately
+app.set('trust proxy', 1);
+
 // 1. Security & Core Middlewares
 app.use(helmet());
 app.use(

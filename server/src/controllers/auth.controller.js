@@ -16,7 +16,7 @@ function sendAuthCookie(res, userId) {
     res.cookie(COOKIE_NAME, token, {
         httpOnly: true, // Blocks client-side JS from reading the token (XSS protection)
         secure: isProd, // HTTPS-only in production
-        sameSite: isProd ? 'none' : 'lax', // 'none' allows cross-domain Vercel <-> Render cookies
+        sameSite: 'lax', // First-party cookie via Vite (dev) / Vercel rewrites (prod)
         maxAge: SEVEN_DAYS_MS,
     });
 }
@@ -76,7 +76,7 @@ export async function logout(req, res) {
     res.clearCookie(COOKIE_NAME, {
         httpOnly: true,
         secure: isProd,
-        sameSite: isProd ? 'none' : 'lax',
+        sameSite: 'lax',
     });
 
     res.status(200).json({ status: 'ok', message: 'Logged out' });
