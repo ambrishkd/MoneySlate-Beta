@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAnalytics } from '../hooks/useTransactions.js';
 import { generateSlateAudit } from '../utils/geminiAudit.js';
 
@@ -21,6 +21,15 @@ export function AuditDrawer({ isOpen, onClose, user }) {
     const [isGenerating, setIsGenerating] = useState(false);
 
     const { data } = useAnalytics(period);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        function handleKeyDown(e) {
+            if (e.key === 'Escape') onClose();
+        }
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose]);
 
     if (!isOpen) return null;
 
@@ -65,8 +74,8 @@ export function AuditDrawer({ isOpen, onClose, user }) {
     }
 
     return (
-        <div className="fixed inset-0 bg-black/40 z-50 flex justify-end">
-            <aside className="w-full max-w-md bg-surface border-l border-line h-full p-6 flex flex-col justify-between overflow-y-auto">
+        <div onClick={onClose} className="fixed inset-0 bg-black/40 z-50 flex justify-end">
+            <aside onClick={(e) => e.stopPropagation()} className="w-full max-w-md bg-surface border-l border-line h-full p-6 flex flex-col justify-between overflow-y-auto">
                 <div>
                     <div className="flex items-center justify-between mb-4">
                         <div>
