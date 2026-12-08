@@ -195,7 +195,7 @@ export function AnalyticsView({ user }) {
                         </div>
 
                         <div className="border border-line rounded-md overflow-x-auto">
-                            <table className="w-full text-left border-collapse">
+                            <table className="w-full min-w-120 text-left border-collapse">
                                 <thead>
                                     <tr className="border-b border-line bg-subtle text-xs font-semibold uppercase tracking-wider text-muted">
                                         <th className="py-2.5 px-3.5">Category Tag</th>

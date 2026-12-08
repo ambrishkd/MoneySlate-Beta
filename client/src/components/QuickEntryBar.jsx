@@ -62,12 +62,12 @@ export function QuickEntryBar({ userTags = [], currencyCode = 'INR' }) {
 
     return (
         <section className="mb-7 relative">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Quick Entry — The Slate Bar
+                    Quick Entry: The Slate Bar
                 </span>
                 <div className="flex items-center gap-3 text-xs text-muted">
-                    <span>
+                    <span className="hidden sm:inline">
                         Focus{' '}
                         <kbd className="font-mono tabular-nums px-1.5 py-0.5 border border-line rounded bg-subtle">
                             /
@@ -93,19 +93,19 @@ export function QuickEntryBar({ userTags = [], currencyCode = 'INR' }) {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Try: -450 Blue Tokai Coffee #dining @today 14:30  (or type # for tags)"
-                    className="flex-1 px-3.5 py-3 bg-transparent text-sm font-mono tabular-nums outline-none"
+                    className="flex-1 min-w-0 px-3 sm:px-3.5 py-3 bg-transparent text-base sm:text-sm font-mono tabular-nums outline-none"
                 />
                 <button
                     type="submit"
                     disabled={!parsed.isValid}
-                    className="px-4 border-l border-line bg-subtle font-mono tabular-nums text-xs font-medium hover:opacity-80 disabled:opacity-40 cursor-pointer"
+                    className="px-3 sm:px-4 shrink-0 border-l border-line bg-subtle font-mono tabular-nums text-xs font-medium hover:opacity-80 disabled:opacity-40 cursor-pointer"
                 >
                     Log [↵]
                 </button>
             </form>
 
             {matchingTags.length > 0 && (
-                <div className="absolute left-0 top-18 w-72 bg-surface border border-line rounded-md shadow-lg z-30 p-1.5">
+                <div className="absolute left-0 top-18 w-full sm:w-72 bg-surface border border-line rounded-md shadow-lg z-30 p-1.5">
                     {matchingTags.map((t) => (
                         <button
                             key={t.slug}
@@ -133,7 +133,7 @@ export function QuickEntryBar({ userTags = [], currencyCode = 'INR' }) {
                     </span>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                     <select
                         value={fallbackType}
                         onChange={(e) => setFallbackType(e.target.value)}
