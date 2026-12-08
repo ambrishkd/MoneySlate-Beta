@@ -194,45 +194,69 @@ export function AnalyticsView({ user }) {
                             <p className="text-xs text-muted">Ranked by highest share of period spend</p>
                         </div>
 
-                        <div className="border border-line rounded-md overflow-x-auto">
-                            <table className="w-full min-w-120 text-left border-collapse">
-                                <thead>
-                                    <tr className="border-b border-line bg-subtle text-xs font-semibold uppercase tracking-wider text-muted">
-                                        <th className="py-2.5 px-3.5">Category Tag</th>
-                                        <th className="py-2.5 px-3.5">Transactions</th>
-                                        <th className="py-2.5 px-3.5">Share of Outflow</th>
-                                        <th className="py-2.5 px-3.5 text-right">Total Spent</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-line text-sm">
-                                    {byCategory.length === 0 ? (
-                                        <tr>
-                                            <td colSpan={4} className="py-6 text-center text-xs text-muted">
-                                                No expenses logged in this period yet.
-                                            </td>
-                                        </tr>
-                                    ) : (
-                                        byCategory.map((item) => (
-                                            <tr key={item.category} className="hover:bg-subtle">
-                                                <td className="py-2.5 px-3.5">
-                                                    <span className="font-mono tabular-nums text-xs px-2 py-0.5 rounded border border-line bg-subtle">
+                        <div className="border border-line rounded-md overflow-hidden">
+                            {byCategory.length === 0 ? (
+                                <div className="py-6 text-center text-xs text-muted">
+                                    No expenses logged in this period yet.
+                                </div>
+                            ) : (
+                                <>
+                                    {/* Mobile Compact Category List (Zero Horizontal Scroll) */}
+                                    <ul className="sm:hidden divide-y divide-line">
+                                        {byCategory.map((item) => (
+                                            <li
+                                                key={item.category}
+                                                className="px-3.5 py-3 hover:bg-subtle flex items-center justify-between gap-3"
+                                            >
+                                                <div className="min-w-0">
+                                                    <span className="inline-block font-mono tabular-nums text-xs px-1.5 py-0.5 rounded border border-line bg-subtle truncate max-w-full">
                                                         #{item.category}
                                                     </span>
-                                                </td>
-                                                <td className="py-2.5 px-3.5 font-mono tabular-nums text-xs">
-                                                    {item.txCount}
-                                                </td>
-                                                <td className="py-2.5 px-3.5 font-mono tabular-nums text-xs text-muted">
-                                                    {item.sharePercent}%
-                                                </td>
-                                                <td className="py-2.5 px-3.5 font-mono tabular-nums text-right font-medium">
+                                                    <div className="text-[11px] font-mono tabular-nums text-muted mt-1">
+                                                        {item.txCount} {item.txCount === 1 ? 'tx' : 'txs'} · {item.sharePercent}% of spend
+                                                    </div>
+                                                </div>
+
+                                                <div className="font-mono tabular-nums text-sm font-medium shrink-0">
                                                     {formatMinorUnits(item.totalMinor, currencyCode)}
-                                                </td>
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    {/* Desktop 4-Column Category Breakdown Table */}
+                                    <table className="hidden sm:table w-full text-left border-collapse">
+                                        <thead>
+                                            <tr className="border-b border-line bg-subtle text-xs font-semibold uppercase tracking-wider text-muted">
+                                                <th className="py-2.5 px-3.5">Category Tag</th>
+                                                <th className="py-2.5 px-3.5">Transactions</th>
+                                                <th className="py-2.5 px-3.5">Share of Outflow</th>
+                                                <th className="py-2.5 px-3.5 text-right">Total Spent</th>
                                             </tr>
-                                        ))
-                                    )}
-                                </tbody>
-                            </table>
+                                        </thead>
+                                        <tbody className="divide-y divide-line text-sm">
+                                            {byCategory.map((item) => (
+                                                <tr key={item.category} className="hover:bg-subtle">
+                                                    <td className="py-2.5 px-3.5">
+                                                        <span className="font-mono tabular-nums text-xs px-2 py-0.5 rounded border border-line bg-subtle">
+                                                            #{item.category}
+                                                        </span>
+                                                    </td>
+                                                    <td className="py-2.5 px-3.5 font-mono tabular-nums text-xs">
+                                                        {item.txCount}
+                                                    </td>
+                                                    <td className="py-2.5 px-3.5 font-mono tabular-nums text-xs text-muted">
+                                                        {item.sharePercent}%
+                                                    </td>
+                                                    <td className="py-2.5 px-3.5 font-mono tabular-nums text-right font-medium">
+                                                        {formatMinorUnits(item.totalMinor, currencyCode)}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </>
+                            )}
                         </div>
                     </div>
                 </>

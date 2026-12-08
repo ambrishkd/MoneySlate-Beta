@@ -70,24 +70,29 @@ export default function App() {
                     <span>MoneySlate</span>
                 </div>
 
-                <nav className="flex items-center gap-1 bg-subtle p-1 rounded-md border border-line w-full sm:w-auto order-3 sm:order-0">
+                <nav className="relative grid grid-cols-2 bg-subtle p-1 rounded-md border border-line w-full sm:w-64 order-3 sm:order-0">
+                    {/* Sliding Apple-style pill */}
+                    <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded bg-surface shadow-xs transition-transform duration-200 ease-apple ${
+                            activeView === 'analytics' ? 'translate-x-full' : 'translate-x-0'
+                        }`}
+                    />
                     <button
                         type="button"
                         onClick={() => setActiveView('slate')}
-                        className={`flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'slate'
-                                ? 'bg-surface text-ink shadow-xs'
-                                : 'text-muted hover:text-ink'
-                            }`}
+                        className={`relative z-10 px-3 py-1 text-xs font-medium rounded transition-colors duration-200 cursor-pointer ${
+                            activeView === 'slate' ? 'text-ink' : 'text-muted hover:text-ink'
+                        }`}
                     >
                         The Slate
                     </button>
                     <button
                         type="button"
                         onClick={() => setActiveView('analytics')}
-                        className={`flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'analytics'
-                                ? 'bg-surface text-ink shadow-xs'
-                                : 'text-muted hover:text-ink'
-                            }`}
+                        className={`relative z-10 px-3 py-1 text-xs font-medium rounded transition-colors duration-200 cursor-pointer ${
+                            activeView === 'analytics' ? 'text-ink' : 'text-muted hover:text-ink'
+                        }`}
                     >
                         Flow &amp; Rhythm
                     </button>
@@ -131,12 +136,14 @@ export default function App() {
                     </button>
                 </div>
             </header>
-
-            {activeView === 'slate' ? (
-                <SlateView user={user} />
-            ) : (
-                <AnalyticsView user={user} />
-            )}
+            
+            <div key={activeView} className="animate-slate-enter">
+                {activeView === 'slate' ? (
+                    <SlateView user={user} />
+                ) : (
+                    <AnalyticsView user={user} />
+                )}
+            </div>
 
             <AuditDrawer
                 isOpen={isAuditOpen}
