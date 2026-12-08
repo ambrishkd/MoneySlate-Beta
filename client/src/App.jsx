@@ -1,3 +1,5 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { enterDemoMode } from './utils/demoStore.js';
 import { useState, useEffect } from 'react';
 import { useMe, useLogout } from './hooks/useAuth.js';
 import { SlateView } from './components/SlateView.jsx';
@@ -15,6 +17,12 @@ export default function App() {
 
     const { data, isLoading } = useMe();
     const logout = useLogout();
+    const queryClient = useQueryClient();
+
+    function handleEnterDemo() {
+        enterDemoMode();
+        queryClient.invalidateQueries({ queryKey: ['me'] });
+    }
     const user = data?.user;
 
     useEffect(() => {
@@ -32,7 +40,7 @@ export default function App() {
 
     // 2. If not logged in, show the Minimalist Login / Register Card
     if (!user) {
-        return <AuthCard />;
+        return <AuthCard onEnterDemo={handleEnterDemo} />;
     }
 
     // 3. If logged in for the very first time, auto-open the Setup Modal
@@ -42,6 +50,20 @@ export default function App() {
 
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+            {user.isDemo && (
+                <div className="mt-3 px-3 py-2 rounded-md border border-line bg-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="text-muted">
+                        <strong className="text-ink font-medium">Guest Demo Mode</strong> — changes stay in memory and reset on exit.
+                    </span>
+                    <button
+                        type="button"
+                        onClick={() => logout.mutate()}
+                        className="font-medium text-ink underline underline-offset-2 cursor-pointer"
+                    >
+                        Create Free Slate →
+                    </button>
+                </div> 
+            )}
             <header className="flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4 border-b border-line mb-5 sm:mb-7">
                 <div className="flex items-center gap-2.5 font-semibold text-sm tracking-tight">
                     <BrandLogo />

@@ -1,6 +1,12 @@
+import { isDemoMode, handleDemoApi } from "../utils/demoStore.js";
+
 const BASE_URL = import.meta.env.VITE_API_URL || "/api/v1";
 
 export async function apiFetch(endpoint, options = {}) {
+    if (isDemoMode()) {
+        return handleDemoApi(endpoint, options);
+    }
+    
     const response = await fetch(`${BASE_URL}${endpoint}`, {
         ...options,
         credentials: "include", // Sends HTTP-Only JWT cookie automatically
