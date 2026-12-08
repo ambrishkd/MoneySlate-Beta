@@ -41,37 +41,37 @@ export default function App() {
     const currencyCode = user?.preferences?.currencyCode || 'INR';
 
     return (
-        <div className="max-w-4xl mx-auto px-6 pb-16">
-            <header className="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-line mb-7">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+            <header className="flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4 border-b border-line mb-5 sm:mb-7">
                 <div className="flex items-center gap-2.5 font-semibold text-sm tracking-tight">
                     <BrandLogo />
                     <span>MoneySlate</span>
                 </div>
 
-                <nav className="flex items-center gap-1 bg-subtle p-1 rounded-md border border-line">
+                <nav className="flex items-center gap-1 bg-subtle p-1 rounded-md border border-line w-full sm:w-auto order-3 sm:order-0">
                     <button
                         type="button"
                         onClick={() => setActiveView('slate')}
-                        className={`px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'slate'
+                        className={`flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'slate'
                                 ? 'bg-surface text-ink shadow-xs'
                                 : 'text-muted hover:text-ink'
                             }`}
                     >
-                        1. The Slate
+                        The Slate
                     </button>
                     <button
                         type="button"
                         onClick={() => setActiveView('analytics')}
-                        className={`px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'analytics'
+                        className={`flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded cursor-pointer ${activeView === 'analytics'
                                 ? 'bg-surface text-ink shadow-xs'
                                 : 'text-muted hover:text-ink'
                             }`}
                     >
-                        2. Flow &amp; Rhythm
+                        Flow &amp; Rhythm
                     </button>
                 </nav>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <button
                         type="button"
                         onClick={() => setIsAuditOpen(true)}
