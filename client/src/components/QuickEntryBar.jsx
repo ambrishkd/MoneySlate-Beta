@@ -85,7 +85,7 @@ export function QuickEntryBar({ userTags = [], currencyCode = 'INR' }) {
 
             <form
                 onSubmit={handleSubmit}
-                className="flex border border-line focus-within:border-ink rounded-md bg-surface overflow-hidden"
+                className="flex border border-line focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/10 rounded-md bg-surface overflow-hidden transition-all duration-200 ease-apple"
             >
                 <input
                     ref={inputRef}
@@ -98,11 +98,11 @@ export function QuickEntryBar({ userTags = [], currencyCode = 'INR' }) {
                 <button
                     type="submit"
                     disabled={!parsed.isValid}
-                    className="px-3 sm:px-4 shrink-0 border-l border-line bg-subtle font-mono tabular-nums text-xs font-medium hover:opacity-80 disabled:opacity-40 cursor-pointer"
+                    className="px-3 sm:px-4 shrink-0 border-l border-line bg-subtle font-mono tabular-nums text-xs font-medium hover:opacity-80 active:scale-[0.97] disabled:opacity-40 transition-all duration-150 ease-apple cursor-pointer"
                 >
                     Log [↵]
                 </button>
-            </form>
+            </form> 
 
             {matchingTags.length > 0 && (
                 <div className="absolute left-0 top-18 w-full sm:w-72 bg-surface border border-line rounded-md shadow-lg z-30 p-1.5">
