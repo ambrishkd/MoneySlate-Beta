@@ -18,6 +18,7 @@ export function AuthCard({ onEnterDemo }) {
     const [showPassword, setShowPassword] = useState(false);
     const [previewInput, setPreviewInput] = useState(SAMPLE_PROMPTS[0]);
     const [mobileAuthOpen, setMobileAuthOpen] = useState(false);
+    const [slowWake, setSlowWake] = useState(false);
 
     const loginMutation = useLogin();
     const registerMutation = useRegister();
@@ -33,6 +34,21 @@ export function AuthCard({ onEnterDemo }) {
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [mobileAuthOpen]);
+
+    // Silently pre-warm Render free-tier backend while visitor reads the page
+    useEffect(() => {
+        fetch('/api/health').catch(() => {});
+    }, []);
+
+    // Show a reassuring status if auth takes > 3s (cold-start boot)
+    useEffect(() => {
+        if (!activeMutation.isPending) {
+            setSlowWake(false);
+            return;
+        }
+        const timer = setTimeout(() => setSlowWake(true), 3000);
+        return () => clearTimeout(timer);
+    }, [activeMutation.isPending]);
 
     function openMobileAuth(targetMode) {
         setMode(targetMode);
@@ -183,7 +199,9 @@ export function AuthCard({ onEnterDemo }) {
                     className="w-full py-2.5 rounded bg-ink text-canvas text-xs font-medium hover:opacity-90 active:scale-[0.98] disabled:opacity-40 transition-all duration-150 ease-apple cursor-pointer"
                 >
                     {activeMutation.isPending
-                        ? 'Please wait...'
+                        ? slowWake
+                            ? 'Waking up server...'
+                            : 'Please wait...'
                         : mode === 'register'
                             ? 'Create Account'
                             : 'Enter Slate'}
